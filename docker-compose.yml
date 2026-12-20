@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: weekendapp-db
+    environment:
+      POSTGRES_DB: weekendapp
+      POSTGRES_USER: weekend
+      POSTGRES_PASSWORD: weekend
+    ports:
+      - "5432:5432"
+    volumes:
+      - weekendapp-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U weekend -d weekendapp"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  # Optional: run the app itself in Docker too.  Use:  docker compose --profile full up --build
+  app:
+    profiles: ["full"]
+    image: weekendapp:1.0.0 
+    build: .
+    container_name: weekendapp
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/weekendapp
+      DB_USER: weekend
+      DB_PASSWORD: weekend
+    ports:
+      - "8080:8080"
+
+volumes:
+  weekendapp-pgdata:

@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: weekendapp
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/weekendapp}
+    username: ${DB_USER:weekend}
+    password: ${DB_PASSWORD:weekend}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
