@@ -40,7 +40,10 @@ public class WeekendPlanController {
     public ApiResponse<WeekendPlan> getById(@PathVariable Long id) {
         return new ApiResponse<>(podInfo.getPodId(), service.findById(id));
     }
-
+     @GetMapping("/{id}")
+    public ApiResponse<WeekendPlan> getByIdd(@PathVariable Long id) {
+        return new ApiResponse<>(podInfo.getPodId(), service.findById(id));
+    }
     @PostMapping
     public ResponseEntity<ApiResponse<WeekendPlan>> create(@Valid @RequestBody WeekendPlanRequest request) {
         WeekendPlan created = service.create(request);
